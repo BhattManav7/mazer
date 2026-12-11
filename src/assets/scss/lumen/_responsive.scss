@@ -1,0 +1,40 @@
+// All narrow-screen rules in one place, loaded last so they win ties with the component partials.
+// Breakpoints follow Bootstrap: < 768px (below md) and < 576px (below sm, phones).
+
+@media (min-width: 768px) {
+  .orders-table { min-width: 760px; }
+}
+
+@media (max-width: 767.98px) {
+  .page-title > .d-flex { width: 100%; }
+  .page-title .btn { width: 100%; }
+  .product-search, .product-sort { width: auto; flex: 1 1 140px; }
+
+  .topbar .search { max-width: none; flex-basis: 100%; }
+  .topbar > .ms-auto { margin-left: auto !important; }
+
+  .table-toolbar .form-control, .table-toolbar .form-select { max-width: none !important; flex: 1 1 100%; }
+  .orders-table td, .orders-table th { padding-left: .5rem; padding-right: .5rem; }
+
+  .card .card-body { padding: 1.1rem; }
+  .modal-dialog { margin: .75rem; }
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575.98px) {
+  // KPI cards
+  .kpi .kpi-value { font-size: 1.3rem; }
+  .kpi .kpi-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+  .kpi .delta { font-size: .7rem; padding: .15rem .4rem; }
+
+  // Tables must fit a 360px phone without sideways scrolling: smaller type, wrapping cells, no avatars.
+  .orders-table { min-width: 0; font-size: .82rem; }
+  .orders-table th { font-size: .62rem; letter-spacing: .02em; white-space: normal; }
+  .orders-table th, .orders-table td { padding: .55rem .25rem; overflow-wrap: anywhere; }
+  .orders-table td, .orders-table td .text-nowrap, .orders-table td b { white-space: normal !important; }
+  .orders-table td .d-flex { flex-wrap: wrap; }
+  .orders-table .avatar, .orders-table th .bi { display: none; }
+  // The last two columns (amount/spent and status/tier) must never split mid-word.
+  .orders-table th:nth-last-child(-n+2), .orders-table td:nth-last-child(-n+2) { white-space: nowrap !important; overflow-wrap: normal; }
+  .orders-table .badge-soft, .orders-table .tier { white-space: nowrap; overflow-wrap: normal; padding: .22rem .45rem; font-size: .64rem; }
+}

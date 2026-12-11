@@ -1,0 +1,60 @@
+// Reusable controls: accent-aware Bootstrap overrides, segmented toggle, filter chips,
+// pagination, status badges, tier badges, modal and form focus.
+
+// ---- Bootstrap pieces that follow the user-selected accent (--lm-accent) ----
+.btn-primary {
+  background: var(--lm-accent); border-color: var(--lm-accent);
+  &:hover, &:focus { background: var(--lm-accent); border-color: var(--lm-accent); filter: brightness(.92); }
+}
+.btn-outline-primary {
+  color: var(--lm-accent); border-color: var(--lm-accent);
+  &:hover { background: var(--lm-accent); border-color: var(--lm-accent); color: #fff; }
+}
+.bg-primary { background-color: var(--lm-accent) !important; }
+.text-primary { color: var(--lm-accent) !important; }
+.form-check-input:checked { background-color: var(--lm-accent); border-color: var(--lm-accent); }
+.form-control:focus, .form-select:focus { border-color: var(--lm-accent); box-shadow: 0 0 0 .2rem rgba(128, 128, 160, .2); }
+
+// ---- Segmented toggle (Area/Bar, 6M/12M, Light/Dark) ----
+.segmented {
+  display: inline-flex; padding: 4px; border-radius: 999px; background: var(--lm-muted-bg);
+  button {
+    border: 0; background: transparent; padding: .3rem .95rem; border-radius: 999px; font-weight: 700; font-size: .8rem; color: inherit; opacity: .65; transition: all .2s;
+    &.active { background: var(--lm-surface); opacity: 1; color: var(--lm-accent); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+  }
+}
+
+// ---- Filter chips ----
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  border: 1px solid var(--lm-border); background: var(--lm-surface); color: inherit; padding: .4rem .95rem; border-radius: 999px;
+  font-weight: 700; font-size: .82rem; cursor: pointer; transition: all .2s;
+  .count { opacity: .55; margin-left: .35rem; font-weight: 600; }
+  &:hover { border-color: var(--lm-accent); }
+  &.active { background: linear-gradient(135deg, var(--lm-accent), var(--lm-accent-2)); color: #fff; border-color: transparent; .count { opacity: .85; } }
+}
+
+// ---- Pagination ----
+.pager {
+  .page-link { border-radius: 10px !important; margin: 0 2px; border: 0; background: var(--lm-muted-bg); color: inherit; }
+  .active .page-link { background: var(--lm-accent); color: #fff; }
+}
+
+// ---- Status badges (orders) and tier badges (customers) ----
+.badge-soft {
+  font-weight: 700; padding: .4rem .7rem; border-radius: 999px;
+  &.success { background: rgba(25, 169, 116, .15); color: #16a864; }
+  &.info { background: rgba(58, 123, 255, .15); color: #3a7bff; }
+  &.warning { background: rgba(255, 176, 32, .2); color: #c27c00; }
+  &.danger { background: rgba(255, 77, 109, .15); color: #e5385a; }
+  &.secondary { background: var(--lm-muted-bg); color: inherit; opacity: .8; }
+}
+.tier {
+  font-weight: 800; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .65rem; border-radius: 999px;
+  &.VIP { background: linear-gradient(135deg, #ffb020, #ff6b6b); color: #fff; }
+  &.Gold { background: rgba(255, 176, 32, .2); color: #c27c00; }
+  &.Standard { background: var(--lm-muted-bg); }
+}
+
+// ---- Modal ----
+.modal-content { border-radius: var(--lm-radius); border: 1px solid var(--lm-border); background: var(--lm-surface); }

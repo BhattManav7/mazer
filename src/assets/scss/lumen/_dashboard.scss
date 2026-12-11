@@ -1,0 +1,77 @@
+// Dashboard-only pieces: hero, KPI cards and the side widgets.
+
+// ---- Hero ----
+.hero {
+  position: relative; overflow: hidden; color: #fff; border: 0;
+  background: linear-gradient(120deg, var(--lm-accent) 0%, var(--lm-accent-2) 100%);
+
+  .card-body { padding: 2rem 2.25rem; position: relative; z-index: 1; }
+  &::before, &::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+  &::before { width: 260px; height: 260px; right: -60px; top: -90px; }
+  &::after { width: 180px; height: 180px; right: 120px; bottom: -110px; background: rgba(255, 255, 255, .08); }
+  h2 { color: #fff; font-weight: 800; letter-spacing: -.02em; }
+  p { color: #fff; opacity: .85; max-width: 46ch; }
+  .btn-light { color: var(--lm-accent); font-weight: 700; border-radius: 999px; background: #fff; border-color: #fff; }
+  .btn-outline-light { border-radius: 999px; }
+}
+
+// ---- KPI cards ----
+.kpi {
+  position: relative; overflow: hidden; cursor: default;
+  &:hover { transform: translateY(-4px); }
+
+  .kpi-icon {
+    width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 1.35rem; color: #fff;
+    &.purple { background: linear-gradient(135deg, #7a4cf0, #5b4bdb); }
+    &.blue   { background: linear-gradient(135deg, #38b6ff, #3a7bff); }
+    &.green  { background: linear-gradient(135deg, #38d996, #19a974); }
+    &.red    { background: linear-gradient(135deg, #ff8a6b, #ff4d6d); }
+  }
+  .kpi-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; opacity: .6; font-weight: 700; }
+  .kpi-value { font-size: 1.85rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; white-space: nowrap; }
+  .delta {
+    font-size: .78rem; font-weight: 700; padding: .18rem .55rem; border-radius: 999px;
+    &.up { color: #16a864; background: rgba(25, 169, 116, .14); }
+    &.down { color: #e5385a; background: rgba(255, 77, 109, .14); }
+  }
+  // Sparkline container. The chart range is padded in dashboard.js so the line never touches the edges.
+  .spark { margin: .75rem 0 0; height: 56px; overflow: hidden; }
+}
+
+// ---- Regions ----
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.region-row {
+  padding: .65rem 0; border-bottom: 1px dashed var(--lm-border);
+  &:last-child { border: 0; }
+  .flex-grow-1 { min-width: 0; }
+  .flex-grow-1 > div, .flex-grow-1 small { white-space: nowrap; }
+  [id^="reg-spark"] { width: 70px !important; flex: none; }
+}
+
+// ---- Goals ----
+.goal {
+  margin-bottom: 1.1rem;
+  &:last-child { margin: 0; }
+  .progress { height: 10px; border-radius: 999px; background: var(--lm-muted-bg); }
+  .progress-bar { border-radius: 999px; transition: width 1s cubic-bezier(.2, .8, .2, 1); }
+}
+
+// ---- Top products ----
+.product-row {
+  display: flex; align-items: center; gap: .9rem; padding: .7rem 0; border-bottom: 1px dashed var(--lm-border);
+  &:last-child { border: 0; }
+  .rank { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; background: var(--lm-muted-bg); color: var(--lm-accent); }
+}
+
+// ---- Activity timeline ----
+.timeline {
+  position: relative; padding-left: 0; list-style: none; margin: 0;
+  li { display: flex; gap: .9rem; padding-bottom: 1.15rem; position: relative; }
+  li:not(:last-child)::before { content: ""; position: absolute; left: 17px; top: 38px; bottom: 2px; width: 2px; background: var(--lm-border); }
+  .tl-icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: .95rem; }
+}
+.tone-primary { background: rgba(91, 75, 219, .14); color: #5b4bdb; }
+.tone-success { background: rgba(25, 169, 116, .14); color: #19a974; }
+.tone-warning { background: rgba(255, 176, 32, .18); color: #d98a00; }
+.tone-info    { background: rgba(58, 123, 255, .14); color: #3a7bff; }
+.tone-danger  { background: rgba(255, 77, 109, .14); color: #e5385a; }

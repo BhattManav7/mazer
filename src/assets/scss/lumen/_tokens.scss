@@ -1,0 +1,31 @@
+// Design tokens. Light values on :root, dark overrides under [data-bs-theme="dark"].
+// --lm-accent / --lm-accent-2 are also rewritten at runtime by the accent picker (shell.js).
+:root {
+  --lm-accent: #5b4bdb;
+  --lm-accent-2: #c04bff;
+  --lm-radius: 1.25rem;
+  --lm-card-shadow: 0 10px 30px -12px rgba(60, 50, 140, .22);
+  --lm-page-bg: radial-gradient(1200px 500px at 90% -10%, rgba(192, 75, 255, .10), transparent 60%),
+                radial-gradient(900px 500px at -10% 0%, rgba(91, 75, 219, .10), transparent 60%),
+                #f4f5fb;
+  --lm-surface: #fff;
+  --lm-border: rgba(91, 75, 219, .10);
+  --lm-muted-bg: rgba(91, 75, 219, .06);
+
+  // Tone colours; the dashboard charts read these (see tone() in dashboard.js).
+  --lm-tone-purple: #7a4cf0;
+  --lm-tone-blue: #3a7bff;
+  --lm-tone-green: #19a974;
+  --lm-tone-red: #ff4d6d;
+  --lm-tone-orange: #ff8a6b;
+}
+
+[data-bs-theme="dark"] {
+  --lm-card-shadow: 0 10px 30px -12px rgba(0, 0, 0, .7);
+  --lm-page-bg: radial-gradient(1200px 500px at 90% -10%, rgba(192, 75, 255, .14), transparent 60%),
+                radial-gradient(900px 500px at -10% 0%, rgba(91, 75, 219, .18), transparent 60%),
+                #151521;
+  --lm-surface: #1e1e2d;
+  --lm-border: rgba(255, 255, 255, .07);
+  --lm-muted-bg: rgba(255, 255, 255, .05);
+}

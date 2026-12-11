@@ -1,0 +1,50 @@
+// Pieces specific to the Products, Customers and Settings pages.
+
+// ---- Products ----
+.product-search { width: 240px; }
+.product-sort { width: 190px; }
+.grid-gap > [class*="col"] { margin-bottom: 1.5rem; }
+
+.product-card {
+  height: 100%; margin-bottom: 0; overflow: hidden;
+  &:hover { transform: translateY(-5px); }
+
+  .thumb {
+    height: 150px; display: grid; place-items: center; font-size: 3.2rem; color: #fff; position: relative;
+    background: linear-gradient(135deg, var(--lm-accent), var(--lm-accent-2));
+    &::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 10%, rgba(255, 255, 255, .28), transparent 55%); }
+    i { position: relative; z-index: 1; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25)); }
+    // The flag sits on the coloured thumbnail, so it sets its own (smaller) type and tinted backgrounds.
+    .stock-flag {
+      position: absolute; top: .75rem; left: .75rem; z-index: 2; font-size: .72rem; line-height: 1; font-family: inherit;
+      &.warning { background: #fff3d6; color: #a86a00; }
+      &.danger { background: #ffe1e7; color: #d02348; }
+    }
+  }
+  .stars { color: #ffb020; font-size: .8rem; letter-spacing: 1px; }
+}
+
+// ---- Customers / detail modals ----
+.stat-tile {
+  padding: 1.1rem 1.25rem; border-radius: var(--lm-radius); background: var(--lm-surface); border: 1px solid var(--lm-border); box-shadow: var(--lm-card-shadow);
+  .v { font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; }
+  .l { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; opacity: .6; font-weight: 700; }
+}
+.detail-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem;
+  dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .6; margin: 0; }
+  dd { margin: 0; font-weight: 700; }
+}
+
+// ---- Settings ----
+.swatches { display: flex; gap: .75rem; flex-wrap: wrap; }
+.swatch {
+  width: 54px; height: 54px; border-radius: 16px; border: 3px solid transparent; cursor: pointer; position: relative; transition: transform .2s;
+  &:hover { transform: scale(1.08); }
+  &.active { border-color: var(--lm-surface); outline: 3px solid var(--lm-accent); }
+}
+.mode-pill {
+  display: inline-flex; align-items: center; gap: .4rem; font-weight: 800; font-size: .75rem; padding: .3rem .7rem; border-radius: 999px;
+  &.mock { background: rgba(255, 176, 32, .2); color: #c27c00; }
+  &.api { background: rgba(25, 169, 116, .15); color: #16a864; }
+}

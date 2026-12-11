@@ -1,0 +1,55 @@
+// App chrome: sidebar, top bar and page header.
+
+// ---- Sidebar ----
+#sidebar .sidebar-wrapper {
+  background: var(--lm-surface);
+  border-right: 1px solid var(--lm-border);
+}
+
+.sidebar-brand {
+  display: flex; align-items: center; gap: .65rem;
+  font-weight: 800; font-size: 1.25rem; letter-spacing: -.02em; color: inherit; text-decoration: none;
+
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-size: 1.15rem;
+    background: linear-gradient(135deg, var(--lm-accent), var(--lm-accent-2));
+    box-shadow: 0 8px 18px -6px rgba(91, 75, 219, .6);
+  }
+  // `> span:last-child` is deliberately specific: it must beat Mazer's own .logo styles.
+  > span:last-child {
+    line-height: 1.1;
+    small { display: block; font-weight: 500; font-size: .65rem; opacity: .6; letter-spacing: .08em; text-transform: uppercase; margin-top: -2px; }
+  }
+}
+
+.sidebar-wrapper .menu {
+  .sidebar-link { border-radius: .9rem; }
+  .sidebar-item.active > .sidebar-link {
+    background: linear-gradient(135deg, var(--lm-accent), var(--lm-accent-2)) !important;
+    box-shadow: 0 10px 20px -8px rgba(91, 75, 219, .65);
+    span, i { color: #fff !important; }
+  }
+}
+
+// ---- Top bar (partials/topbar.html) ----
+.topbar {
+  display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
+
+  .search {
+    position: relative; flex: 1 1 260px; max-width: 420px;
+    i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); opacity: .5; }
+    input.form-control { padding-left: 2.8rem; border-radius: 999px; background: var(--lm-surface); border: 1px solid var(--lm-border); height: 46px; }
+  }
+  .icon-btn {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; position: relative;
+    background: var(--lm-surface); border: 1px solid var(--lm-border); color: inherit; cursor: pointer;
+    .dot { position: absolute; top: 11px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: #ff4d6d; border: 2px solid var(--lm-surface); }
+  }
+}
+
+// ---- Page header (Orders, Products, Customers, Settings) ----
+.page-title {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.25rem;
+  h2 { font-weight: 800; letter-spacing: -.02em; margin: 0; }
+  p { margin: 0; opacity: .65; }
+}

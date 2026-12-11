@@ -1,0 +1,17 @@
+// Loading, empty and error states, plus the entrance animation.
+.skeleton {
+  position: relative; overflow: hidden; border-radius: .6rem; background: var(--lm-muted-bg); min-height: 1em;
+  &::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); animation: shimmer 1.3s infinite;
+  }
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+.state-box {
+  text-align: center; padding: 2.5rem 1rem; opacity: .85;
+  i { font-size: 2.2rem; display: block; margin-bottom: .5rem; color: var(--lm-accent); }
+}
+
+.fade-in { animation: fadeUp .6s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

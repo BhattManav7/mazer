@@ -1,0 +1,20 @@
+// Data tables (dashboard preview, Orders, Customers) and their toolbar.
+// Narrow-screen behaviour lives in _responsive.scss.
+.orders-table {
+  min-width: 560px;
+
+  th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; opacity: .65; white-space: nowrap; user-select: none; }
+  th.sortable { cursor: pointer; &:hover { color: var(--lm-accent); opacity: 1; } }
+  th .bi { font-size: .7rem; margin-left: .25rem; }
+  td { vertical-align: middle; }
+  td:nth-child(1), td:nth-child(2), td:nth-child(5) { white-space: nowrap; }
+  tbody tr { transition: background .15s; &:hover { background: var(--lm-muted-bg); } }
+}
+tr.clickable { cursor: pointer; }
+
+.table-toolbar {
+  display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-bottom: 1rem;
+  .form-control, .form-select { border-radius: 999px; background-color: var(--lm-surface); border: 1px solid var(--lm-border); padding-left: 1rem; }
+  .form-select { min-width: 150px; }
+  #orders-size { min-width: 84px; }
+}

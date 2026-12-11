@@ -1,0 +1,17 @@
+// Page background, the base card, and motion preferences.
+body { background: var(--lm-page-bg) fixed; }
+#main { background: transparent; }
+
+.card {
+  border: 1px solid var(--lm-border);
+  border-radius: var(--lm-radius);
+  box-shadow: var(--lm-card-shadow);
+  background: var(--lm-surface);
+  transition: transform .25s ease, box-shadow .25s ease;
+  margin-bottom: 1.5rem;
+
+  .card-header { background: transparent; padding-bottom: 0; }
+}
+.card > .card-header + .card-body { padding-top: 1.25rem; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
