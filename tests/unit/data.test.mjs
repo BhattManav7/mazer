@@ -17,8 +17,9 @@ test('data.json is exactly what the seeded generator produces', () => {
   try {
     const out = path.join(dir, 'data.json')
     execFileSync(process.execPath, [path.join(root, 'scripts/generate-data.mjs'), out], { stdio: 'ignore' })
-    assert.equal(readFileSync(out, 'utf8'), readFileSync(dataFile, 'utf8'),
-      'data.json is stale or hand-edited; run `npm run generate:data`')
+    // Git on Windows may check files out with CRLF line endings, so compare content, not line endings.
+    const normalize = (file) => readFileSync(file, 'utf8').split(String.fromCharCode(13, 10)).join(String.fromCharCode(10))
+    assert.ok(normalize(out) === normalize(dataFile), 'data.json is stale or hand-edited; run `npm run generate:data`')
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
