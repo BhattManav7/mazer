@@ -83,8 +83,8 @@ await check('settings: accent persists to the dashboard, profile validates', asy
 await check('a real API base URL is honoured (network intercepted)', async () => {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } })
   const calls = new Set()
-  await ctx.route('http://fake.api/**', (route) => { calls.add(new URL(route.request().url()).pathname); return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }) })
-  await ctx.addInitScript(() => localStorage.setItem('lumen.apiBase', 'http://fake.api'))
+  await ctx.route('https://fake.api/**', (route) => { calls.add(new URL(route.request().url()).pathname); return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '[]' }) })
+  await ctx.addInitScript(() => localStorage.setItem('lumen.apiBase', 'https://fake.api'))
   const p = await ctx.newPage(); await p.goto(BASE + 'orders.html'); await p.waitForTimeout(2500)
   assert.ok(calls.has('/orders'), 'orders page did not call GET /orders')
   await ctx.close()
