@@ -1,0 +1,98 @@
+{% set title = 'Settings' %}
+{% set filename = 'settings.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content" data-page="settings">
+    {% include 'src/partials/topbar.html' %}
+
+    <div class="page-title">
+        <div><h2>Settings</h2><p>Make the dashboard yours. Changes are saved in this browser.</p></div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-xl-6">
+            <div class="card">
+                <div class="card-header"><h4 class="mb-0">Appearance</h4></div>
+                <div class="card-body">
+                    <label class="form-label fw-bold d-block">Mode</label>
+                    <div class="segmented mb-4" id="mode-seg">
+                        <button data-mode="light"><i class="bi bi-sun me-1"></i>Light</button>
+                        <button data-mode="dark"><i class="bi bi-moon-stars me-1"></i>Dark</button>
+                    </div>
+                    <label class="form-label fw-bold d-block">Accent colour</label>
+                    <div class="swatches" id="swatches"></div>
+                    <small class="text-muted d-block mt-3">The accent drives the sidebar highlight, hero banner, buttons and charts.</small>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h4 class="mb-0">Profile</h4></div>
+                <div class="card-body">
+                    <form id="profile-form" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="p-name">Display name</label>
+                            <input class="form-control" id="p-name" required minlength="2" maxlength="40">
+                            <div class="invalid-feedback">Please enter a name (2–40 characters).</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="p-email">Email</label>
+                            <input class="form-control" id="p-email" type="email" required>
+                            <div class="invalid-feedback">Please enter a valid email address.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold" for="p-role">Role</label>
+                            <select class="form-select" id="p-role" required>
+                                <option value="">Choose…</option><option>Store Admin</option><option>Analyst</option><option>Support Agent</option>
+                            </select>
+                            <div class="invalid-feedback">Please pick a role.</div>
+                        </div>
+                        <div class="form-check form-switch mb-4">
+                            <input class="form-check-input" type="checkbox" id="p-digest" checked>
+                            <label class="form-check-label" for="p-digest">Send me a weekly sales digest</label>
+                        </div>
+                        <button class="btn btn-primary rounded-pill me-2" type="submit">Save profile</button>
+                        <button class="btn btn-outline-primary rounded-pill" type="button" id="p-reset">Reset</button>
+                        <span class="ms-3 text-success fw-bold" id="p-saved" hidden><i class="bi bi-check-circle-fill"></i> Saved</span>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-6">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Data source</h4><span class="mode-pill" id="mode-pill"></span>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted">The dashboard reads everything through <code>api.js</code>. By default that is the bundled mock file
+                        <code>data.json</code>. Paste a base URL to switch every page to a real API, e.g. <code>https://api.example.com</code>
+                        (it will call <code>GET /orders</code>, <code>/products</code>, <code>/customers</code> and so on).</p>
+                    <label class="form-label fw-bold" for="api-url">API base URL</label>
+                    <input class="form-control mb-3" id="api-url" type="url" placeholder="https://api.example.com">
+                    <div class="d-flex flex-wrap gap-2 mb-2">
+                        <button class="btn btn-primary rounded-pill" id="api-save">Save &amp; use API</button>
+                        <button class="btn btn-outline-primary rounded-pill" id="api-test">Test connection</button>
+                        <button class="btn btn-outline-primary rounded-pill" id="api-mock">Use mock data</button>
+                    </div>
+                    <div id="api-result" class="small mt-2" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h4 class="mb-0">Data tools</h4></div>
+                <div class="card-body">
+                    <div class="row g-3 mb-3" id="data-stats"></div>
+                    <button class="btn btn-outline-primary rounded-pill" id="dl-json"><i class="bi bi-filetype-json me-1"></i> Download full dataset (JSON)</button>
+                    <button class="btn btn-outline-primary rounded-pill ms-2" id="reset-all"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset all preferences</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/static/js/pages/settings.js"></script>
+{% endblock %}

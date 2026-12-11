@@ -1,0 +1,41 @@
+{% set title = 'Orders' %}
+{% set filename = 'orders.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content" data-page="orders">
+    {% include 'src/partials/topbar.html' %}
+
+    <div class="page-title">
+        <div><h2>Orders</h2><p>Every order across all regions. Click a row for details.</p></div>
+        <button class="btn btn-primary rounded-pill" id="btn-export"><i class="bi bi-download me-1"></i> Export CSV</button>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="chips mb-3" id="status-chips"><div class="skeleton" style="height:36px;width:360px"></div></div>
+            <div class="table-toolbar">
+                <input type="search" id="page-search" class="form-control" style="max-width:300px" placeholder="Search id, customer, product…" aria-label="Search orders">
+                <select id="size" class="form-select" aria-label="Rows per page"><option>8</option><option selected>12</option><option>25</option></select>
+            </div>
+            <div class="table-responsive" id="grid"><div class="skeleton" style="height:420px"></div></div>
+            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 gap-2">
+                <small class="text-muted" id="info"></small>
+                <ul class="pagination pager mb-0" id="pager"></ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="order-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header border-0"><h5 class="modal-title" id="order-title">Order</h5><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body" id="order-body"></div>
+    </div></div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/static/js/pages/orders.js"></script>
+{% endblock %}

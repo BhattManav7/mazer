@@ -1,0 +1,30 @@
+{% set title = 'Products' %}
+{% set filename = 'products.html' %}
+
+{% extends 'src/layouts/master.html' %}
+
+{% block content %}
+<div class="page-content" data-page="products">
+    {% include 'src/partials/topbar.html' %}
+
+    <div class="page-title">
+        <div><h2>Products</h2><p>Catalogue with live stock levels. Low-stock items are flagged.</p></div>
+        <div class="d-flex gap-2 flex-wrap">
+            <input type="search" id="page-search" class="form-control rounded-pill product-search" placeholder="Search products…" aria-label="Search products">
+            <select id="sort" class="form-select rounded-pill product-sort" aria-label="Sort products">
+                <option value="sold">Best selling</option><option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option><option value="rating">Top rated</option><option value="stock">Lowest stock</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="chips mb-4" id="cat-chips"><div class="skeleton" style="height:36px;width:420px"></div></div>
+    <div class="row grid-gap" id="grid">
+        <div class="col-12"><div class="skeleton" style="height:300px"></div></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="assets/static/js/pages/products.js"></script>
+{% endblock %}
