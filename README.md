@@ -9,7 +9,7 @@ that read from one data layer, with a restyled light/dark theme, an accent-colou
 ## Quick start
 
 ```bash
-yarn install --ignore-scripts     # or: npm install --ignore-scripts  (a transitive postinstall fails on Windows)
+npm install --ignore-scripts     # or: yarn install --ignore-scripts  (skips a transitive postinstall that fails on Windows)
 npm run build                     # cleans dist/, compiles pages + SCSS, copies ApexCharts and PerfectScrollbar
 npm run preview                   # serves dist/ at http://localhost:4173
 ```
