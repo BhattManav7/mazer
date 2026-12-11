@@ -8,8 +8,8 @@
     {% block stylesfirst %}{% endblock %}
     <link rel="stylesheet" href="assets/scss/app.scss">
     <link rel="stylesheet" href="assets/scss/themes/dark/app-dark.scss">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.svg" type="image/x-icon">
-    <link rel="shortcut icon" href="assets/static/images/logo/favicon.png" type="image/png">
+    <link rel="icon" href="assets/static/images/logo/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/static/images/logo/favicon.png" type="image/png" sizes="128x128">
     {% block styles %}{% endblock %}
 </head>
 
@@ -38,6 +38,10 @@
     <script src="assets/compiled/js/app.js"></script>
     {% endif %}
 
+    <script src="assets/static/js/config.js"></script>
+    <script src="assets/static/js/api.js"></script>
+    <script src="assets/static/js/lib.js"></script>
+    <script src="assets/static/js/shell.js"></script>
     {% block js %}{% endblock %}
 </body>
 
