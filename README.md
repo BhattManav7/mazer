@@ -1,136 +1,92 @@
-<h1 align="center">Mazer Dashboard</h1>
+# Lumen Commerce
 
-![Mazer Screenshot](https://user-images.githubusercontent.com/45036724/167523601-9d20fb17-1989-488f-b619-cb53c0db8898.png)
+A data-driven retail analytics dashboard, customized from **[Mazer](https://github.com/zuramai/mazer)**
+(a free, MIT-licensed Bootstrap 5 admin template) for the Front-End Skill Assessment.
 
-<p align="center">Mazer is an Admin Dashboard Template that can help you develop faster. Made with Bootstrap 5. No jQuery dependency.</p>
-<div align="center">
+Mazer's ~75 demo pages were removed because a client has no use for them. They are replaced by five real pages
+that read from one data layer, with a restyled light/dark theme, an accent-colour picker and a mobile-first layout.
 
-[![All Contributors](https://img.shields.io/github/contributors/zuramai/mazer)](https://github.com/zuramai/mazer/graphs/contributors)
-![GitHub last commit](https://img.shields.io/github/last-commit/zuramai/mazer.svg)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/zuramai/mazer)
-[![License](https://img.shields.io/github/license/zuramai/mazer.svg)](LICENSE)
+## Quick start
 
-</div>
-
-<p align="center">
-	<a href="http://zuramai.github.io/mazer/demo">Demo Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="http://zuramai.github.io/mazer/docs">Documentation Page</a>&nbsp;&nbsp;&nbsp;
-	<a href="https://github.com/zuramai/mazer/blob/main/README_INDONESIAN.md">Indonesian README</a>&nbsp;&nbsp;&nbsp;
-</p>
-
-
-## Installation
-
-### Using a ready-made built (recommended)
-
-Download the latest release from the [releases page](https://github.com/zuramai/mazer/releases "releases page").
-Open the index HTML file and explore the source code.
-
-### Building yourself
-
-1. Clone the repository 
-```sh
-git clone https://github.com/zuramai/mazer
+```bash
+yarn install --ignore-scripts     # or: npm install --ignore-scripts  (a transitive postinstall fails on Windows)
+npm run build                     # cleans dist/, compiles pages + SCSS, copies ApexCharts and PerfectScrollbar
+npm run preview                   # serves dist/ at http://localhost:4173
 ```
 
-2. Install dependencies
-```sh
-yarn install
-# OR
-npm install
+`fetch()` does not work from `file://`, so always open the app through the preview server. Stop any running
+preview/dev server before rebuilding (on Windows it keeps `esbuild.exe` locked and the build fails).
+
+| Script | What it does |
+|---|---|
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve `dist/` |
+| `npm run generate:data` | Regenerate `src/assets/static/data/data.json` (seeded, reproducible) |
+| `npm test` | Data-integrity tests (Node's built-in runner, no dependencies) |
+| `npm run test:e2e` | Browser smoke test against the running preview (needs Chrome; `CHROME_PATH` optional) |
+
+## Pages
+
+| Page | File | What it does |
+|---|---|---|
+| Dashboard | `src/index.html` | KPI cards with count-up and sparklines, revenue chart (Area or Bar, 6M or 12M), category donut, regions, goals, top products, orders preview, activity, messages |
+| Orders | `src/orders.html` | Status chips with counts, search, sortable paginated table, order-detail modal, CSV export |
+| Products | `src/products.html` | Card grid, category chips, search, 5 sort modes, low/out-of-stock flags |
+| Customers | `src/customers.html` | Summary tiles, tier chips, searchable table, customer modal with recent orders, CSV export |
+| Settings | `src/settings.html` | Light/dark mode, **accent-colour picker** (re-themes every page), validated profile form, **data-source switch** (mock JSON <-> real API URL with a connection test), dataset download |
+| 404 | `src/error-404.html` | Kept from Mazer |
+
+Every widget has a skeleton loading state, an empty state, and an error state with a Retry button.
+
+## How it works
+
+```
+data.json ─► Lumen.api (api.js) ─► page script (pages/*.js) ─► DOM / ApexCharts
+                                     ▲
+                    Lumen.* helpers (lib.js, shell.js, config.js)
 ```
 
-3. Run it locally
-```sh
-npm run dev
+- **`config.js`**: the one place for constants (localStorage keys, mock URL, mock latency). Creates the single global, `window.Lumen`.
+- **`api.js`** (`Lumen.api`): the only code that fetches app data. Reads `data.json` by default. Set `window.LUMEN_API_BASE`
+  or save a URL on the Settings page and the same functions call `GET {base}/<endpoint>` instead
+  (`/kpis /revenue /categories /regions /goals /top-products /activity /messages /orders /products /customers /user`),
+  each returning the shape of the matching key in `data.json`.
+- **`lib.js`**: shared helpers: formatters, HTML escaping, UI states, `createGrid` (search + filter + sort + paginate), the shared order columns, `bindSearch`, CSV export.
+- **`shell.js`**: runs on every page: applies the saved accent colour, fills the user chip, wires the global search and reload button.
+- **`pages/*.js`**: one script per page; each widget loads independently and recovers from errors with Retry.
+- **Theme**: `src/assets/scss/_custom.scss` imports the partials in `src/assets/scss/lumen/` (tokens, base, layout, controls, states, dashboard, tables, pages, responsive). It is loaded last by `app.scss`, so Mazer stays untouched apart from the primary colour variable.
+
+Adding a page: one HTML file extending `layouts/master.html`, one script in `pages/`, one entry in `sidebar-items.json`.
+
+## Data
+
+There was no data supplied, so `data.json` is **synthetic**, generated by `scripts/generate-data.mjs` from a fixed seed:
+revenue series, 16 products, 16 customers and 64 orders. Customer order counts, totals and tiers are derived from the
+orders, and `npm test` verifies that, so the dataset is internally consistent. Some dashboard figures (region totals, goals,
+top-product counts) are hand-written and the KPI totals come from the revenue series, not the order list.
+
+## Project structure
+
+```
+src/
+  index.html, orders.html, products.html, customers.html, settings.html, error-404.html
+  layouts/    master.html (page shell), sidebar.html, error.html
+  partials/   topbar.html, footer.html
+  sidebar-items.json            the menu
+  assets/
+    scss/     _custom.scss + lumen/ (our theme), plus Mazer's base styles
+    static/
+      data/data.json            generated mock data
+      js/     config.js api.js lib.js shell.js, pages/*.js, components/ (Mazer's sidebar + dark mode)
+scripts/generate-data.mjs       seeded data generator
+tests/unit, tests/e2e           data-integrity tests, browser smoke test
 ```
 
-4. Open `http://localhost:5173` in your browser
+## Responsive design
 
-### Building with Docker
+Bootstrap 5 grid; the sidebar becomes a slide-in menu below 768 px; low-priority table columns are hidden on phones so
+tables fit a 360 px screen without sideways scrolling. Verified at 360, 390, 768 and 1440 px, in light and dark.
 
-- Clone the repository `git clone https://github.com/zuramai/mazer`
-- Make sure you have Docker installed and run:
-    - `docker build -t mazer-frontend .`
-    - `docker run -it -d -p 5173:80 --name mazer mazer-frontend`
-    - Open `http://localhost:5173`
-### Using CDN 
-Simple example using CDN from [jsdelivr.net](https://www.jsdelivr.com/).
+## Credits
 
-```html
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Mazer Admin Dashboard</title>
-
-    <link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/svg/favicon.svg" type="image/x-icon">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app-dark.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/iconly.css">
-</head>
-
-<body>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/initTheme.js"></script>
-    <!-- Start content here -->
-
-    <!-- End content -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/components/dark.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/perfect-scrollbar/perfect-scrollbar.min.js"></script>
-
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/js/app.js"></script>
-
-    <!-- Need: Apexcharts -->
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/extensions/apexcharts/apexcharts.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/static/js/pages/dashboard.js"></script>
-</body>
-
-</html>
-```
-
-#### CDN Prefix
-
-You can use the url with a prefix like this:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo
-```
-
-A simple example:
-```
-https://cdn.jsdelivr.net/gh/zuramai/mazer@docs/demo/assets/compiled/css/app.css
-```
-
-## Community Mazer-based open sources
-
-- [CodeIgniter 4](https://github.com/irsyadulibad/mazer-codeigniter) by [@irsyadulibad](https://github.com/irsyadulibad)
-- [Laravel Mazer Starter](https://github.com/billalxcode/laravel-mazer-starter) by [@billalxcode](https://github.com/billalxcode)
-- [Nuxt](https://github.com/fzn0x/mazer-nuxt) by [@fzn0x](https://github.com/fzn0x)
-- [React JS Component Library](https://github.com/fachryansyah/react-mazer-ui) by [@fachryansyah](https://github.com/fachryansyah/)
-- [Adonisjs 5](https://github.com/afman42/mazer-adonisjs) by [@afman42](https://github.com/afman42/)
-- [Django](https://github.com/bimbims125/mazer-django) by [@bimbims125](https://github.com/bimbims125/)
-- [Flask](https://github.com/antheiz/mazer-flask) by [@antheiz](https://github.com/antheiz/)
-- [Symfony 6.3 (Mazer 2.1.0)](https://github.com/TheoD02/mazer-symfony-6.3/tree/mazer-2.1.0) by [@theod02](ttps://github.com/TheoD02)
-- [Spring-Thymeleaf](https://github.com/deyhay-enterprise/spring-project-mazer-template) by [@hi-rullah](https://github.com/hi-rullah)
-- [Ruby on Rails](https://github.com/noesya/mazer-rails) by [@noesya](https://github.com/noesya)
-- [Yii2](https://github.com/anovsiradj/yii2-theme-mazer) by [@anovsiradj](https://github.com/anovsiradj)
-- [Next JS](https://github.com/dipras/next-mazer) by [@dipras](https://github.com/dipras)
-- Did you make in another framework or tools? Open up Pull Requests and put yours here! 😃
-
-## Contributing
-
-Please follow [Contributing Guide](./CONTRIBUTING.md) before contributing.
-
-## License
-
-Mazer is under [MIT License](./LICENSE).
-
-## Author
-
-Mazer is created by <a href="https://saugi.me">Saugi</a>.
-
-## Sponsors
-
-![zuramai's sponsors](https://raw.githubusercontent.com/zuramai/static/main/sponsors.svg)
+Based on Mazer by Saugi (MIT). See `LICENSE`.
