@@ -6,6 +6,8 @@ A data-driven retail analytics dashboard, customized from **[Mazer](https://gith
 Mazer's ~75 demo pages were removed because a client has no use for them. They are replaced by five real pages
 that read from one data layer, with a restyled light/dark theme, an accent-colour picker and a mobile-first layout.
 
+**Live demo:** https://bhattmanav7.github.io/mazer/
+
 ## Quick start
 
 ```bash
@@ -86,6 +88,18 @@ tests/unit, tests/e2e           data-integrity tests, browser smoke test
 
 Bootstrap 5 grid; the sidebar becomes a slide-in menu below 768 px; low-priority table columns are hidden on phones so
 tables fit a 360 px screen without sideways scrolling. Verified at 360, 390, 768 and 1440 px, in light and dark.
+
+## Deploying
+
+The app is a static site, so any static host works. The live demo is served by GitHub Pages from the `gh-pages` branch:
+
+```bash
+npm run build                       # produces dist/
+# publish the contents of dist/ (plus an empty .nojekyll file) as the root of the gh-pages branch
+```
+
+All asset paths are relative (`base: './'`), so the site works from a sub-path such as `/mazer/`. When the live site is served over
+HTTPS, a real API URL entered on the Settings page must also be HTTPS, because browsers block mixed content.
 
 ## Credits
 
